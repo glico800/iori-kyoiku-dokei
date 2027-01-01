@@ -1,0 +1,58 @@
+:root{color-scheme:light;--ink:#2b2140;--line:3px solid var(--ink);--ji:#e8413c;--fun:#1f6fe0;--byo:#12965a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#8fd6ff;color:var(--ink);font:400 18px/1.4 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+p,h1{margin:0;font-weight:400}
+/* 画面の ならび。よこ長では 左に 文字と ボタン、右に 時計 */
+#play{position:fixed;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:10px;pointer-events:none;padding:88px 14px 24px}
+#play button{pointer-events:auto}
+#top,#btns{display:grid;justify-items:center;align-content:center;gap:10px;text-align:center}
+#top{min-height:112px}#btns{min-height:152px;align-content:end;gap:16px}
+h1{font-size:clamp(52px,17vw,110px);line-height:1.1;white-space:nowrap;color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
+#msg{color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;font-size:26px;line-height:1.2}
+#btns{grid-template-columns:auto auto;justify-content:center}#go{grid-column:1/3;min-width:230px}#btns #goLooks:nth-child(3){white-space:nowrap}#goNow[hidden]~#goLooks,#go[hidden]~#goLooks{grid-column:1/3}
+#btns button{padding-inline:16px;white-space:nowrap}
+.big{background:#ff7a59!important;font-size:28px;min-height:70px!important}
+#mute,#toTitle{position:fixed;top:14px;z-index:2}
+#mute{left:12px;width:56px;padding:0;display:grid;place-items:center}
+#mute svg{width:28px}
+#mute[aria-pressed=true] .wave,#mute[aria-pressed=false] .off{display:none}
+#toTitle{left:80px;padding-inline:14px}
+#ask small{font-size:22px}
+#ask{background:#fff;border:var(--line);border-radius:22px;padding:4px 20px;white-space:nowrap;font-size:22px}
+#ask b{font-weight:400;font-size:clamp(38px,11.5vw,58px);line-height:1.2}
+.j{color:var(--ji)}.f{color:var(--fun)}.b{color:var(--byo)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;min-height:56px;padding:6px 24px;border-radius:18px;background:#fff;border:var(--line);box-shadow:0 5px 0 var(--ink)}
+button:active{translate:0 4px;box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+/* 見た目を えらぶ */
+#looks{position:fixed;inset:0;z-index:4;background:#2b2140b3;overflow:auto;padding:12px;display:grid}
+#lkGrid{margin:auto;width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
+#lkGrid button{padding:4px 0 6px;border-radius:16px;font-size:14px;line-height:1.2;white-space:nowrap;display:grid;justify-items:center;gap:2px}
+#lkGrid canvas{position:static;width:min(17vw,14.5vh,130px);height:auto;aspect-ratio:1;touch-action:auto}
+#lkGrid .now{background:#ffd43b}
+@media (min-width:700px){#lkGrid button{font-size:18px}}
+@media (orientation:landscape){#lkGrid{grid-template-columns:repeat(7,1fr)}#lkGrid canvas{width:min(10vw,18vh)}}
+/* 説明書 */
+#toBook{position:fixed;right:12px;top:10px;width:84px;height:70px;padding:0;background:none;border:0;box-shadow:none;z-index:2}
+#toBook svg{width:100%;height:100%;display:block}
+#toBook span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:19px;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+#book{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:12px;background:#2b2140b3}
+#pages{background:#fffaf0;border:var(--line);border-radius:18px;padding:16px;width:min(560px,100%);max-height:100%;overflow:auto;display:grid;gap:10px;justify-items:center;text-align:center;box-shadow:0 0 0 8px #e8413c,0 0 0 11px var(--ink);animation:open .2s ease-out}
+@keyframes open{from{transform:scaleX(.2)}}
+#bookCv{position:static;width:min(100%,56vh);height:auto;aspect-ratio:1}
+#bookSide{display:grid;gap:10px;justify-items:center;align-content:center}
+#bookSide h2{margin:0;font-weight:400;font-size:28px}#bookSide b{font-weight:400;font-size:1.3em}
+#page1,#page2{display:grid;gap:10px;min-height:190px;align-content:center}
+#bookBtns{display:flex;gap:12px}#bookBtns button{white-space:nowrap;padding-inline:14px}
+.am{color:#c95a00}.pm{color:#3b4bb8}
+#closeBook{background:#ffc93c}
+@media (orientation:landscape){
+  #play{grid-template:minmax(0,1fr) minmax(0,1fr)/minmax(0,1fr) minmax(0,1.1fr);padding:14px 100px 14px 14px}
+  #top{align-content:end;min-height:0;padding-top:60px}#face{grid-area:1/2/3/3}#btns{align-content:start;min-height:0}
+  h1{font-size:min(9.5vw,20vh)}#ask b{font-size:min(5vw,58px)}
+  #pages{width:min(860px,100%);grid-template-columns:auto 1fr}#bookCv{width:min(74vh,46vw)}}
+@media (orientation:landscape) and (max-height:520px){button{min-height:46px}.big{min-height:52px!important;font-size:22px}#btns{gap:12px}h1{-webkit-text-stroke-width:10px}#pages{padding:8px 14px}#bookSide{gap:6px;font-size:16px}#bookSide h2{font-size:22px}#page1,#page2{gap:4px;min-height:150px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}

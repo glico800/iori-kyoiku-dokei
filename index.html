@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>教育時計</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffc93c">
+  <meta name="description" content="時・分・秒の針を動かして、出された時間にぴったり合わせるゲームです。">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="教育時計">
+  <meta property="og:description" content="時・分・秒の針を動かして、出された時間にぴったり合わせるゲームです。">
+  <meta property="og:url" content="https://glico800.github.io/iori-kyoiku-dokei/">
+  <meta property="og:image" content="https://glico800.github.io/iori-kyoiku-dokei/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 時計は この canvas に かく -->
+<canvas id="cv" role="img" aria-label="時計"></canvas>
+<!-- 消音と、タイトルに もどる ボタン -->
+<button id="mute" type="button" aria-pressed="false" aria-label="音を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<button id="toTitle" type="button" hidden>タイトル</button>
+
+<!-- 上に 文字、まん中に 時計、下に ボタン。文字と ボタンは 場面で かわる -->
+<main id="play">
+  <div id="top"><h1>教育時計</h1><p id="msg" hidden></p><p id="ask" aria-live="polite" hidden></p></div>
+  <div id="face"></div>
+  <div id="btns"><button id="go" class="big" type="button">はじめる</button><button id="goNow" type="button">今何時？</button><button id="goLooks" type="button">時計を変える</button></div>
+</main>
+
+<!-- 右上の 本。おすと 説明書が ひらく -->
+<button id="toBook" type="button" aria-label="説明書"><svg viewBox="0 0 84 72" aria-hidden="true"><path d="M8 10q17-8 34 2 17-10 34-2v50q-17-8-34 2-17-10-34-2z" fill="#e8413c" stroke="#2b2140" stroke-width="4" stroke-linejoin="round"/><path d="M42 12v50" stroke="#2b2140" stroke-width="3"/></svg><span>説明書</span></button>
+
+<!-- 時計の 見た目を えらぶ -->
+<div id="looks" hidden><div id="lkGrid"></div></div>
+
+<!-- 説明書。1ページ目＝分の 読み方、2ページ目＝なん回転で なん時間か -->
+<div id="book" hidden><div id="pages">
+  <canvas id="bookCv" role="img" aria-label="説明の絵"></canvas>
+  <div id="bookSide">
+    <div id="page1"><h2>分の読み方</h2><p><b>1</b>は<b class="f">5分</b>、<b>2</b>は<b class="f">10分</b>。<br>数字の外を見てね。</p><p><b class="b">秒</b>も同じ。<br>小さい線は1つで1。</p></div>
+    <div id="page2" hidden><h2>時の針の回り方</h2><p><b class="am">1回転</b>で<b>12時間</b>。<br><b class="pm">2回転</b>で<b>24時間</b>。</p><p>24時間で1日。<br>1回転目が午前、2回転目が午後。</p></div>
+    <div id="bookBtns"><button id="flip" type="button"></button><button id="closeBook" type="button">閉じる</button></div>
+  </div>
+</div></div>
+<script src="looks.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
